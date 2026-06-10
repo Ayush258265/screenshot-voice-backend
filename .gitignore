@@ -1,26 +1,23 @@
-# Compiled files
-target/
-*.class
+# Stage 1: Build the application using Maven
+FROM maven:3.9.0-eclipse-temurin-17-alpine AS build
+WORKDIR /app
 
-# IDE files
-.idea/
-*.iml
-.settings/
-.project
-.classpath
-.mvn/
+# Copy the Maven configuration and source code
+COPY pom.xml .
+COPY src ./src
 
-# Logs
-*.log
+# Download dependencies and package the application
+RUN mvn clean package -DskipTests
 
-# Uploads folder (local storage)
-uploads/
-D:/Desktop/screenshotproject/
+# Stage 2: Create the final lightweight image
+FROM eclipse-temurin:17-jre-alpine
+WORKDIR /app
 
-# OS files
-.DS_Store
-Thumbs.db
+# Copy the built JAR file from the first stage
+COPY --from=build /app/target/*.jar app.jar
 
-# Environment files
-.env
-application-prod.properties
+# Expose the port your app runs on
+EXPOSE 8080
+
+# Run the application
+ENTRYPOINT ["java", "-jar", "app.jar"]
