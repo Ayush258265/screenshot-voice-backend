@@ -1,0 +1,26 @@
+# Compiled files
+target/
+*.class
+
+# IDE files
+.idea/
+*.iml
+.settings/
+.project
+.classpath
+.mvn/
+
+# Logs
+*.log
+
+# Uploads folder (local storage)
+uploads/
+D:/Desktop/screenshotproject/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+application-prod.properties
